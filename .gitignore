@@ -26,3 +26,6 @@ override.tf.json
 .vscode/
 .idea/
 *.swp
+
+# Generated CAL knowledge corpus
+/knowledge/
