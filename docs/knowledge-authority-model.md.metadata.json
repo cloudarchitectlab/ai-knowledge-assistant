@@ -1,0 +1,39 @@
+{
+  "metadataAttributes": {
+    "case_study": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "CAL-003"
+      },
+      "includeForEmbedding": false
+    },
+    "document_type": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "authority_model"
+      },
+      "includeForEmbedding": false
+    },
+    "authority_class": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "normative"
+      },
+      "includeForEmbedding": false
+    },
+    "status": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "approved"
+      },
+      "includeForEmbedding": false
+    },
+    "domain": {
+      "value": {
+        "type": "STRING",
+        "stringValue": "knowledge-governance"
+      },
+      "includeForEmbedding": false
+    }
+  }
+}

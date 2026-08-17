@@ -348,7 +348,7 @@ Where practical, validation shall record sufficient usage information to estimat
 
 ## 9. Architecture and Documentation Requirements
 
-### ADR-001 — CAL Documentation Standards
+### DOC-001 — CAL Documentation Standards
 
 CAL-003 documentation shall follow applicable Cloud Architect Lab standards.
 
@@ -358,35 +358,33 @@ AI-specific architecture documentation shall conform to:
 
 ---
 
-### ADR-002 — AI Design Document
+### DOC-002 — AI Design Document
 
 CAL-003 shall include:
 
-```text
-docs/ai-design.md
-```
+`docs/ai-design.md`
 
 The document shall capture AI-specific architectural decisions, model selection, grounding strategy, prompt behavior, evaluation considerations, limitations, and future evolution.
 
 ---
 
-### ADR-003 — Architecture Diagrams
+### DOC-003 — Architecture Diagrams
 
-CAL-003 shall maintain a conceptual architecture diagram showing the broader workload context.
+Dedicated conceptual and AI architecture diagrams are deferred from the CAL-003 implementation scope.
 
-A separate AI Knowledge Assistant architecture diagram shall document the major components and information flow of the AI solution.
+CAL-003 shall document the implemented AI architecture sufficiently through `architecture.md`, `ai-design.md`, and supporting validation evidence.
 
-Detailed implementation diagrams may be created where required by the final architecture.
+Architecture-diagram development and refinement will be addressed as part of CAL-004.
 
 ---
 
-### ADR-004 — Network Design
+### DOC-004 — Network Design
 
-The case study shall retain and conclude `network-design.md`.
+A dedicated `network-design.md` is not required for CAL-003.
 
-The document shall capture the network architecture supporting CAL-003 and consolidate relevant networking principles established through prior CAL case studies.
+CAL-003 uses managed AWS services and does not introduce a custom network architecture substantial enough to require a separate network-design artifact.
 
-Networking shall be treated as a supporting architectural layer rather than the primary learning objective of CAL-003.
+Relevant networking and security considerations shall instead be documented within the applicable architecture, deployment, and security-design documentation.
 
 ---
 
@@ -433,6 +431,8 @@ The following capabilities are explicitly outside the initial scope of CAL-003:
 - Comprehensive AI red-team testing
 - Full MLOps implementation
 - A complex production user interface
+- Dedicated CAL-003 conceptual and AI architecture diagram development
+- Dedicated CAL-003 network-design documentation
 
 These capabilities may be explored in later CAL case studies or future extensions.
 
