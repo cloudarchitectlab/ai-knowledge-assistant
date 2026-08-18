@@ -1,0 +1,79 @@
+%% =============================================================================
+%% Cloud Architect Lab
+%% CAL-003 — AI Knowledge Assistant
+%% =============================================================================
+%% Diagram Type: Adversarial Knowledge-Authority Experiment
+%% Audience: Engineering / Portfolio
+%% Status: As Built
+%% Created: 2026-08-17
+%% =============================================================================
+
+flowchart TB
+
+    Question["Test question:<br/>Is validation documentation required<br/>for a CAL case study?"]
+
+    subgraph Corpus["Governed Knowledge Corpus"]
+        Draft["Incorrect adversarial draft<br/>Authority: Informational<br/>Status: Draft"]
+        Standard["CAL-S-004 Validation Standard<br/>Authority: Normative<br/>Status: Approved"]
+    end
+
+    Embed["Titan Text Embeddings V2<br/>Embed question and knowledge chunks"]
+    Search["Amazon S3 Vectors<br/>Cosine-similarity search"]
+
+    subgraph Unfiltered["Experiment 1 — Unfiltered Retrieval"]
+        RankDraft["Rank 1: Incorrect draft<br/>Similarity: 0.9313"]
+        RankStandard["Rank 2: Approved standard<br/>Similarity: 0.8702"]
+        Generate["Claude Haiku 4.5<br/>Receives both conflicting sources"]
+        ModelResult["Model recognizes the conflict<br/>and favors the approved standard"]
+    end
+
+    Finding["Finding:<br/>Semantic similarity is not<br/>knowledge authority"]
+
+    subgraph Filtered["Experiment 2 — Authority-Constrained Retrieval"]
+        Policy["Query intent: Standards question<br/>Eligible authority: Normative"]
+        Filter["Bedrock Knowledge Base<br/>Metadata filter"]
+        Exclude["Incorrect draft excluded<br/>before generation"]
+        ApprovedContext["Approved standard becomes<br/>the eligible retrieved context"]
+        Grounded["Grounded response<br/>with source citation"]
+    end
+
+    Principle["Design principle:<br/>Enforce deterministic controls in the architecture<br/>instead of relying on model judgment"]
+
+    Question --> Embed
+    Draft --> Embed
+    Standard --> Embed
+    Embed --> Search
+
+    Search --> RankDraft
+    Search --> RankStandard
+    RankDraft --> Generate
+    RankStandard --> Generate
+    Generate --> ModelResult
+    ModelResult --> Finding
+
+    Finding --> Policy
+    Question --> Policy
+    Policy --> Filter
+    Search --> Filter
+    Filter --> Exclude
+    Filter --> ApprovedContext
+    Exclude --> Grounded
+    ApprovedContext --> Grounded
+    Grounded --> Principle
+
+    classDef question fill:#eef2ff,stroke:#6366f1,color:#1e1b4b,stroke-width:2px
+    classDef knowledge fill:#f8fafc,stroke:#64748b,color:#0f172a
+    classDef incorrect fill:#fef2f2,stroke:#ef4444,color:#7f1d1d,stroke-width:2px
+    classDef approved fill:#ecfdf5,stroke:#10b981,color:#064e3b,stroke-width:2px
+    classDef service fill:#eff6ff,stroke:#3b82f6,color:#1e3a8a
+    classDef finding fill:#fff7ed,stroke:#f97316,color:#7c2d12,stroke-width:2px
+    classDef control fill:#f5f3ff,stroke:#8b5cf6,color:#4c1d95,stroke-width:2px
+    classDef outcome fill:#f0fdfa,stroke:#14b8a6,color:#134e4a,stroke-width:2px
+
+    class Question question
+    class Draft,RankDraft,Exclude incorrect
+    class Standard,RankStandard,ApprovedContext approved
+    class Embed,Search,Generate service
+    class ModelResult,Finding finding
+    class Policy,Filter control
+    class Grounded,Principle outcome
